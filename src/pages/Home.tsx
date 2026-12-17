@@ -75,7 +75,7 @@ export default function Home() {
           <div className="gateway-status__line"><span>Write scope</span><code>approval</code></div>
           <div className="gateway-status__foot"><span className="live-dot" />4 коннектора в контуре</div>
         </div>
-        <div className="sidebar-user"><span className="user-avatar">АС</span><div><strong>Анна Соколова</strong><small>CISO · approver</small></div></div>
+        <div className="sidebar-user"><span className="user-avatar">ЕЛ</span><div><strong>Екатерина Лемдясова</strong><small>CISO · approver</small></div></div>
       </aside>
       {mobileNav && <button className="sidebar-backdrop" onClick={() => setMobileNav(false)} aria-label="Закрыть меню" />}
 

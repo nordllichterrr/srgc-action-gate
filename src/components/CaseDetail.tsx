@@ -33,7 +33,7 @@ export function CaseDetail({ item, onClose }: { item: ControlCase; onClose?: () 
   const [busy, setBusy] = useState<"analyze" | "approve" | "reject" | "retest" | null>(null);
   const [runStage, setRunStage] = useState(0);
   const [modal, setModal] = useState<"approve" | "reject" | null>(null);
-  const [approver, setApprover] = useState("Анна Соколова");
+  const [approver, setApprover] = useState("Екатерина Лемдясова");
   const [confirmed, setConfirmed] = useState(false);
   const [reason, setReason] = useState("");
   const [formError, setFormError] = useState("");
@@ -92,7 +92,7 @@ export function CaseDetail({ item, onClose }: { item: ControlCase; onClose?: () 
     if (reason.trim().length < 5) return setFormError("Опишите причину — минимум 5 символов.");
     setBusy("reject");
     try {
-      await reject.mutateAsync({ caseId: item.id, actor: approver.trim() || "Анна Соколова", reason: reason.trim() });
+      await reject.mutateAsync({ caseId: item.id, actor: approver.trim() || "Екатерина Лемдясова", reason: reason.trim() });
       await refresh();
       setModal(null);
       setReason("");

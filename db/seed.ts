@@ -75,7 +75,7 @@ async function seed() {
       title: "Новая версия агента не прошла DLP-проверку",
       service: "GRC-ассистент",
       asset: "agent-risk-v2.4 · MCP",
-      owner: "Анна Соколова",
+      owner: "Екатерина Лемдясова",
       severity: "medium",
       status: "approved",
       source: "AI Registry",
@@ -90,7 +90,7 @@ async function seed() {
       plan: ["Сравнить запрошенные и используемые поля", "Создать задачу владельцу агента на сокращение scope", "Повторить DLP-тест и зафиксировать решение в реестре версий"],
       recommendedTool: "ai_registry.create_review",
       taskId: "SRGC-2804",
-      approvedBy: "Анна Соколова",
+      approvedBy: "Екатерина Лемдясова",
       approvedAt: hoursAgo(3),
       createdAt: hoursAgo(22),
       updatedAt: hoursAgo(3),
@@ -115,7 +115,7 @@ async function seed() {
       plan: ["Проверить буфер событий", "Обновить конфигурацию", "Повторить heartbeat-контроль"],
       recommendedTool: "itsm.create_task",
       taskId: "SRGC-2805",
-      approvedBy: "Анна Соколова",
+      approvedBy: "Екатерина Лемдясова",
       approvedAt: hoursAgo(11),
       evidenceHash: "68a73c20dc4342e51db9b627e0eb814a882fbca5cd65d304af2a7f6f3c1372129d",
       createdAt: hoursAgo(27),
@@ -141,7 +141,7 @@ async function seed() {
       plan: ["Сохранить текущую политику", "Удалить публичный principal", "Повторить внешнюю проверку"],
       recommendedTool: "itsm.create_task",
       taskId: "SRGC-2806",
-      approvedBy: "Анна Соколова",
+      approvedBy: "Екатерина Лемдясова",
       approvedAt: hoursAgo(31),
       evidenceHash: "bb73f70dc4342e51db9b627e0eb814a882fbca5cd65d304af2a7f6f3c1372129d",
       createdAt: hoursAgo(35),
@@ -162,7 +162,7 @@ async function seed() {
     }
     if (["approved", "resolved"].includes(item.status)) {
       baseEvents.push(
-        { caseId: id, actor: "Анна Соколова", actorType: "human", action: "Действие утверждено", tool: "approval.confirm", detail: `${item.actionTitle}. Проверены scope и владелец.`, result: "success", createdAt: item.approvedAt },
+        { caseId: id, actor: "Екатерина Лемдясова", actorType: "human", action: "Действие утверждено", tool: "approval.confirm", detail: `${item.actionTitle}. Проверены scope и владелец.`, result: "success", createdAt: item.approvedAt },
         { caseId: id, actor: "srgc-action-agent", actorType: "agent", action: "Создана задача в ITSM", tool: item.recommendedTool ?? "itsm.create_task", detail: `${item.taskId} → ${item.owner}`, result: "success", createdAt: item.approvedAt },
       );
     }
