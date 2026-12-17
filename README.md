@@ -1,73 +1,44 @@
-# React + TypeScript + Vite
+# SRGC Action Gate
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Прототип модуля SRGC для управляемого цикла устранения отклонений: failed control → read-only разбор агента → human approval → задача в ITSM → retest → доказательство.
 
-Currently, two official plugins are available:
+## Что реализовано
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Очередь контролей с поиском, фильтрами, SLA и риск-индексом.
+- Детерминированный демо-агент с read-only разбором и понятным планом действий.
+- Обязательное подтверждение человеком перед разрешением единственного write-scope.
+- Создание задачи, повторный тест и SHA-256 нового доказательства.
+- Связанный журнал «человек → агент → tool → результат» с поиском и CSV-экспортом.
+- Экран политик MCP Gateway и пример идентичности агента с least privilege.
+- MySQL/Drizzle-хранение состояния, tRPC API, адаптивный интерфейс и PWA.
 
-## React Compiler
+Внешние SIEM, ITSM, IAM и MCP-системы заменены реалистичным демо-контуром. Агент не вызывает LLM: его ответы воспроизводимы и предназначены для проверки продуктового сценария.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Запуск
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run db:push
+npx tsx db/seed.ts
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Приложение доступно на `http://localhost:3000`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Production
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run check
+npm run build
+npm start
 ```
+
+Также предусмотрен запуск через `Dockerfile`. Переменная `DATABASE_URL` должна быть передана в среду выполнения.
+
+## Структура
+
+- `src/` — React-интерфейс и продуктовые сценарии.
+- `api/` — Hono/tRPC API и операции с контролем.
+- `db/` — Drizzle-схема и исходные демо-данные.
+- `contracts/` — общие типы и контракты.
+- `public/icons/` — локальные иконки приложения.
